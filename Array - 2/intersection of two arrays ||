@@ -1,25 +1,5 @@
 // leetcode 350
 
-class Solution {
-public:
-    vector<int> intersect(vector<int>& nums1, vector<int>& nums2) {
-        vector<int> v;
-            int n=nums1.size();
-            int m=nums2.size();
-            unordered_map<int,int> mp;         // we can use sorting + two pointer to optimise space
-            for(int i=0;i<n;i++){
-            mp[nums1[i]]++;
-            }
-            for(int i=0;i<m;i++){
-                if(mp.find(nums2[i])!=mp.end() && mp[nums2[i]]!=0){
-                    v.push_back(nums2[i]);
-                    mp[nums2[i]]--;
-                }
-            }
-            return v;
-    }
-};
-
 // to opmise space we can use sorting+two pointer
 
 class Solution {
@@ -50,5 +30,27 @@ public:
         }
 
         return v;
+    }
+};
+
+// NOT OPTIMAL FOR SPACE
+
+class Solution {
+public:
+    vector<int> intersect(vector<int>& nums1, vector<int>& nums2) {
+        vector<int> v;
+            int n=nums1.size();
+            int m=nums2.size();
+            unordered_map<int,int> mp;         // we can use sorting + two pointer to optimise space
+            for(int i=0;i<n;i++){
+            mp[nums1[i]]++;
+            }
+            for(int i=0;i<m;i++){
+                if(mp.find(nums2[i])!=mp.end() && mp[nums2[i]]!=0){
+                    v.push_back(nums2[i]);
+                    mp[nums2[i]]--;
+                }
+            }
+            return v;
     }
 };
