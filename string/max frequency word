@@ -8,19 +8,19 @@ public:
         stringstream ss(s);
         string word;
         
-        unordered_map<string, int> freq;
+        unordered_map<string, int> mp;
         
         string maxWord = "";
-        int maxFreq = 0;
+        int maxMp = 0;
 
         while (ss >> word) {
-            freq[word]++;
+            mp[word]++;
             
             // If strictly greater, update the answer word
             // If equal, maxWord remains unchanged (preserving the first occurrence)
-            if (freq[word] > maxFreq) {
-                maxFreq = freq[word];
+            if (mp[word] > maxMp) {
                 maxWord = word;
+                maxMp = mp[word];
             }
         }
 
