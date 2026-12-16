@@ -5,7 +5,7 @@
 class Solution {
 public:
     int strStr(string haystack, string needle) {
-            if(haystack.find(needle)!=string::npos){
+            if(haystack.find(needle)!=string::npos){                     // string::npos means "Not Found" when searching inside a string.
                 int idx=haystack.find(needle);                            // find() returns only the first occurrence of the substring.
                 return idx;
             }
