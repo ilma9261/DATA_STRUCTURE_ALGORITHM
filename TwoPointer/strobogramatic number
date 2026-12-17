@@ -1,5 +1,9 @@
 // leetcode prime
 
+// A strobogrammatic number is a number that looks the same when rotated 180 degrees (upside down), such as 0, 1, 8, 11, 69, 88, 96, 619,
+and 1001
+
+
 #include <iostream>
 #include <bits/stdc++.h>
 using namespace std;
