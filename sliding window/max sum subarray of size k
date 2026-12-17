@@ -14,6 +14,33 @@ After every movement, I will update the maximum sum.
 
 I will repeat this until I reach the last window, and finally return the maximum sum.
 
+
+// 1
+
+class Solution{
+  public:
+    long maxSubarraySum(vector<int>& Arr, int K){
+        int n=Arr.size();
+        int low=0;
+        int high=K;
+        long sum=0;
+        for(int i=0;i<high;i++){
+             sum+=Arr[i];
+        }
+        long ans=sum;
+        while(high<n){          // If you are doing high++ inside the loop, then the condition should usually be this otherwise it <= will go out of bound
+            sum=sum-Arr[low]+Arr[high];
+            ans=max(ans,sum);
+            low++;
+            high++;
+        }
+        return ans;
+    }
+};
+
+
+// 2
+
 class Solution{
   public:
     long maxSubarraySum(vector<int>& Arr, int K){
