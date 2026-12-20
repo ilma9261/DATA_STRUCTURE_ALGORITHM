@@ -4,7 +4,7 @@ dictionary and uses them as suggestions in future typing sessions.
 Write an algorithm to identify which words will be stored in the dictionary.
 
 
-
+// return ans.substr(0, ans.size()-1); to ignore last space
 unordered_map<string,int> mp;
    stringstream ss(sentence);
    string word;
