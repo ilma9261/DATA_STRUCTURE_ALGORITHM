@@ -1,6 +1,8 @@
 // leetcode 151 && leetcode 557
 // time complexity is o(n) bcz we are increamenting same variable in both loops so it is not nested loop 
 
+// 1
+
 class Solution {
 public:
     string reverseWords(string s) {
@@ -21,6 +23,8 @@ public:
     }
 };
 
+
+//2
 
 class Solution {
 public:
@@ -43,3 +47,21 @@ public:
          return ans.substr(1); 
     }
 };
+
+
+// 3
+
+ stringstream ss(s);
+        string word;
+        string ans="";
+
+        while(ss >> word) {
+            if(ans!="") {
+                ans = word + " " + ans;
+            }
+            else {
+                ans = word;
+            }
+        }
+
+        return ans;
