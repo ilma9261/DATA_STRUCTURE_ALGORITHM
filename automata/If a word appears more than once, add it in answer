@@ -6,6 +6,7 @@ Write an algorithm to identify which words will be stored in the dictionary.
 
 // return ans.substr(0, ans.size()-1); to ignore last space
 
+// 1
 
 unordered_map<string,int> mp;
    stringstream ss(sentence);
@@ -23,6 +24,27 @@ while (ss >> word)                       // "Keep reading one word from ss as lo
     {
         ans +=word + " ";
         mp[word] = 0;
+    }
+}
+
+return ans;
+
+
+// 2
+// DOES NOT PRESERVE SEQUENCE
+
+stringstream ss(s);
+string word;
+unordered_map<string,int> mp;
+string ans = "";
+
+while(ss >> word) {
+    mp[word]++;
+}
+
+for(auto it : mp) {
+    if(it.second > 1) {
+        ans += it.first + " ";
     }
 }
 
