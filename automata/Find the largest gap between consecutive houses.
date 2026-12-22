@@ -5,6 +5,7 @@ The buyer wants to find the house numbers between which they can build the large
 find the house numbers between which they can build their largest possible house.
 
 
+//1
 
  sort(houses.begin(),houses.end());
  int maxgap=0;
@@ -22,3 +23,93 @@ int right;
      v.push_back(left);
      v.push_back(right);
  return v;                    // return {left,right};
+
+
+
+// 2
+
+#include <iostream>
+#include <string>
+#include <iterator>
+#include <sstream>
+#include <vector>
+#include <algorithm>
+
+int main()
+{
+    std::string input((std::istreambuf_iterator<char>(std::cin)),
+                      std::istreambuf_iterator<char>());
+
+    std::stringstream ss(input);
+
+    std::vector<int> houses;
+    int x;
+
+    // Extract all numbers
+    while(ss >> x)
+    {
+        houses.push_back(x);
+    }
+
+    int n = houses.size();
+
+    std::sort(houses.begin(), houses.end());
+
+    int maxgap = 0;
+    int left = houses[0];
+    int right = houses[0];
+
+    for(int i = 1; i < n; i++)
+    {
+        int gap = houses[i] - houses[i-1];
+
+        if(gap > maxgap)
+        {
+            maxgap = gap;
+            left = houses[i-1];
+            right = houses[i];
+        }
+    }
+
+    std::cout << left << " " << right;
+
+    return 0;
+}
+
+
+
+// 3
+// MY INPUT APPROACH , WILL NOT WORK ACCORDING TO CHATGPT
+
+int main()
+{
+    std::string input((std::istreambuf_iterator<char>(std::cin)),
+                      std::istreambuf_iterator<char>());
+
+    std::string house=input;
+
+    int n=house.size();
+
+    std::sort(houses.begin(), houses.end());
+
+    int maxgap = 0;
+    int left = houses[0];
+    int right = houses[0];
+
+    for(int i = 1; i < n; i++)
+    {
+        int gap = houses[i] - houses[i-1];
+
+        if(gap > maxgap)
+        {
+            maxgap = gap;
+            left = houses[i-1];
+            right = houses[i];
+        }
+    }
+
+    std::cout<<left<<" "<<right;
+
+    return 0;
+}
+
