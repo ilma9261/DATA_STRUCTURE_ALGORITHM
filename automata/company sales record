@@ -1,0 +1,10 @@
+A company has a sales record of N products for M days. A company wants to know the maximum revenue received
+from a given product among the N products each day. Write an algorithm to find the highest revenue received each day.
+
+Input
+2 3
+1 2 3
+4 5 6
+
+Output
+3 6
