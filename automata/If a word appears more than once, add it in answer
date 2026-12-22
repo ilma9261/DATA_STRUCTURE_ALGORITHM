@@ -49,3 +49,50 @@ for(auto it : mp) {
 }
 
 return ans;
+
+
+//3
+
+#include <iostream>
+#include <string>
+#include <iterator>
+#include <sstream>
+#include <unordered_map>
+
+int main()
+{
+    std::string input((std::istreambuf_iterator<char>(std::cin)),
+                      std::istreambuf_iterator<char>());
+
+    std::stringstream ss(input);
+
+    std::string word;
+
+    std::unordered_map<std::string, int> mp;
+
+    // Count frequency
+    while(ss >> word)
+    {
+        mp[word]++;
+    }
+
+    // Read input again
+    std::stringstream ss2(input);
+
+    bool first = true;
+
+    while(ss2 >> word)
+    {
+        if(mp[word] > 1)
+        {
+            if(!first){
+               std::cout<<" ";
+            }
+            std::cout<<word;
+            first=false;
+            mp[word] = 0;
+        }
+    }
+
+    return 0;
+}
