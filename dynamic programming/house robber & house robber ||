@@ -1,0 +1,54 @@
+// leetcode 198    &&     // leetcode 213
+
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        if(nums.size()==1){
+            return nums[0];
+        }
+        int n=nums.size();
+       vector<int> v(n);
+       v[0]=nums[0];
+       v[1]=max(nums[0],nums[1]);
+       for(int i=2;i<n;i++){
+        v[i]=max(v[i-2]+nums[i],v[i-1]);
+       }
+       return v[n-1];
+    }
+};
+
+
+// house robber ||
+
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        int n=nums.size();
+        if(n==1){
+            return nums[0];
+        }
+        vector<int> skipLast(n-1);
+        vector<int> skipFirst(n-1);
+        for(int i=0;i<n-1;i++){
+            skipLast[i]=nums[i];
+            skipFirst[i]=nums[i+1];
+        }
+        // get the loot from both possibilities
+        int lootSkipLast= loot(skipLast);
+        int lootSkipFirst= loot(skipFirst);
+        return max(lootSkipLast,lootSkipFirst);
+    }
+     int loot(vector<int>& nums){
+              if(nums.size()==1){
+            return nums[0];
+        }
+        int n=nums.size();
+       vector<int> v(n);
+       v[0]=nums[0];
+       v[1]=max(nums[0],nums[1]);
+       for(int i=2;i<n;i++){
+        v[i]=max(v[i-2]+nums[i],v[i-1]);
+       }
+       return v[n-1];
+        }
+};
