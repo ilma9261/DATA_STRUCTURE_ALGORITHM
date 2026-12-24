@@ -1,0 +1,24 @@
+// leetcode 322
+
+class Solution {
+public:
+    int coinChange(vector<int>& coins, int amount) {
+        int n=coins.size();
+        vector<int> v(amount+1);
+        for(int i=1;i<=amount;i++){
+            v[i]=INT_MAX;
+            // try each coin
+            for(int j=0;j<coins.size();j++){
+                if(coins[j]<=i && v[i-coins[j]]!=INT_MAX){
+                    v[i]=min(v[i],1+v[i-coins[j]]);
+                }
+            }
+        }
+        if(v[amount]==INT_MAX){
+            return -1;
+        }
+        else{
+            return v[amount];
+        }
+    }
+};
