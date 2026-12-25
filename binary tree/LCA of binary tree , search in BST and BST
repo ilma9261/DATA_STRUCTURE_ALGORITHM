@@ -1,4 +1,4 @@
-// leetcode 236    binary
+// leetcode 236  LCA binary
 
 class Solution {
 public:
@@ -26,7 +26,28 @@ public:
 };
 
 
-// leetcode 235   BST
+// leetcode 700    search in BST
+
+class Solution {
+public:
+    TreeNode* searchBST(TreeNode* root, int val) {
+        if(root==NULL){
+            return NULL;
+        }
+        if(root->val==val){
+            return root;
+        }
+        else if(root->val>val){
+           return searchBST(root->left,val);
+        }
+        else{
+           return searchBST(root->right,val);
+        }
+    }
+};
+
+
+// leetcode 235  LCA BST
 
 class Solution {
 public:
