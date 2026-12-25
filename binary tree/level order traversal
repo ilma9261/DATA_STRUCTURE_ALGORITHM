@@ -1,0 +1,31 @@
+// leetcode 102
+
+class Solution {
+public:
+    vector<vector<int>> levelOrder(TreeNode* root) {
+         vector<vector<int>> v;
+         if(root == NULL){
+            return v;
+         }
+        queue<TreeNode*> q;     // 	LeetCode defines the node structure as TreeNode, not node
+        q.push(root);
+        while(!q.empty()){
+            int levelSize=q.size();
+            vector<int> temp;
+            while(levelSize>0){
+                TreeNode* t= q.front();
+                q.pop();
+                temp.push_back(t->val);    // LeetCode's TreeNode structure uses val to store the node's value.
+                if(t->left!=NULL){
+                    q.push(t->left);
+                }
+                if(t->right!=NULL){
+                    q.push(t->right);
+                }
+                 levelSize--;
+            }
+            v.push_back(temp);
+        }
+        return v;
+    }
+};
