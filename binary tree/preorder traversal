@@ -1,0 +1,18 @@
+// leetcode 144
+
+class Solution {
+public:
+    void fun(TreeNode* root,vector<int>& v){
+    if(root==NULL){
+        return ;
+    }
+        v.push_back(root -> val);
+        fun(root -> left,v);
+        fun(root -> right,v);
+}
+    vector<int> preorderTraversal(TreeNode* root) {
+        vector<int> v;
+        fun(root,v);
+        return v;
+    }
+};
