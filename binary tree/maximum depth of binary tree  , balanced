@@ -1,5 +1,7 @@
 // leetcode 104   minimum depth
 
+// 1
+
 class Solution {
 public:
     int maxDepth(TreeNode* root) {
@@ -9,6 +11,27 @@ public:
         int left= maxDepth(root->left);
         int right= maxDepth(root->right);
         return 1+max(left,right);
+    }
+};
+
+
+//2
+
+class Solution {
+public:
+    int fun(TreeNode* node){
+        if(node==NULL){
+            return 0;
+        }
+
+        int left=fun(node->left);
+        int right=fun(node->right);
+
+        return 1+max(left,right);
+    }
+
+    int maxDepth(TreeNode* root) {
+        return fun(root);
     }
 };
 
