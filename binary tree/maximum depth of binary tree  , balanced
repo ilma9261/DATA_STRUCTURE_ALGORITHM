@@ -1,0 +1,36 @@
+// leetcode 104   minimum depth
+
+class Solution {
+public:
+    int maxDepth(TreeNode* root) {
+        if(root==NULL){
+            return 0;
+        }
+        int left= maxDepth(root->left);
+        int right= maxDepth(root->right);
+        return 1+max(left,right);
+    }
+};
+
+
+// leetcode 110   balanced
+
+class Solution {
+public:
+     bool ans= true;
+    int fun(TreeNode* node){
+          if(node==NULL){
+            return 0;
+        }
+        int left=fun(node->left);
+        int right= fun(node->right);
+    if(abs(left-right)>1){
+        ans= false;
+    }
+    return 1+max(left,right);
+    }
+    bool isBalanced(TreeNode* root) {
+        fun(root);
+        return ans;
+    }
+};
