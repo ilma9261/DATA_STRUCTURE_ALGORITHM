@@ -6,7 +6,9 @@ void fun(vector<vector<char>>& grid,int i,int j, int rows, int cols){
     if(i<0 || i>=rows || j<0 || j>=cols || grid[i][j]=='0'){
         return;
     }
-    grid[i][j]='0';    // mark as visited
+    else{
+         grid[i][j]='0';    // mark as visited
+         }
     fun(grid,i+1,j,rows,cols);
     fun(grid,i-1,j,rows,cols);
     fun(grid,i,j+1,rows,cols);
