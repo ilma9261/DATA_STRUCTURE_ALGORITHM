@@ -1,0 +1,71 @@
+// gfg   // UNDIRECTED
+
+class Solution {
+  public:
+  bool cycle = false;
+  void fun(vector<vector<int>>& adj,int node,int parent,vector<bool>& vis){
+      // parent automatically compares the neighbor against the exact node we just came from
+      vis[node]=true; // mark current node as visited
+      for(int j=0;j<adj[node].size();j++){
+          int neigh=adj[node][j];
+          if(vis[neigh]==true && neigh!=parent){
+              cycle=true;
+          }
+          else if(vis[neigh]==false){     // else will not work here
+              fun(adj,neigh,node,vis);
+          }
+      }
+  }
+    bool isCycle(vector<vector<int>>& adj) {
+        int n=adj.size();
+        vector<bool> vis(n,false);
+        for(int i=0;i<n;i++){
+            if(vis[i]==false){
+                fun(adj,i,-1,vis);
+            }
+        }
+        return cycle;
+    }
+};
+
+
+// DIRECTED
+
+class Solution {
+  public:
+  bool cycle = false;
+
+  // 1. Removed 'int parent', added 'vector<bool>& pathVis'
+  void fun(vector<vector<int>>& adj, int node, vector<bool>& vis, vector<bool>& pathVis) {
+      vis[node] = true;
+      pathVis[node] = true; // mark node as part of current path
+
+      for (int j = 0; j < adj[node].size(); j++) {
+          int neigh = adj[node][j];
+
+          // 2. Check pathVis[neigh] instead of (vis[neigh] && neigh != parent)
+          if (pathVis[neigh] == true) {
+              cycle = true;
+          }
+          else if (vis[neigh] == false) {
+              fun(adj, neigh, vis, pathVis);
+          }
+      }
+
+      pathVis[node] = false; // 3. Unmark when leaving this path (backtrack)
+  }
+
+  bool isCyclic(vector<vector<int>>& adj) {
+      cycle = false;
+      int n = adj.size();
+      vector<bool> vis(n, false);
+      vector<bool> pathVis(n, false); // added
+
+      for (int i = 0; i < n; i++) {
+          if (vis[i] == false) {
+              fun(adj, i, vis, pathVis); // removed -1, passed pathVis
+          }
+      }
+      return cycle;
+  }
+};
