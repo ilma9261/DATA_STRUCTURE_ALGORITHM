@@ -1,0 +1,29 @@
+// gfg
+
+class Solution {
+  public:
+  bool cycle = false;
+  void fun(vector<vector<int>>& adj,int node,int parent,vector<bool>& vis){
+      // parent automatically compares the neighbor against the exact node we just came from
+      vis[node]=true; // mark current node as visited
+      for(int j=0;j<adj[node].size();j++){
+          int neigh=adj[node][j];
+          if(vis[neigh]==true && neigh!=parent){
+              cycle=true;
+          }
+          else if(vis[neigh]==false){     // else will not work here
+              fun(adj,neigh,node,vis);
+          }
+      }
+  }
+    bool isCycle(vector<vector<int>>& adj) {
+        int n=adj.size();
+        vector<bool> vis(n,false);
+        for(int i=0;i<n;i++){
+            if(vis[i]==false){
+                fun(adj,i,-1,vis);
+            }
+        }
+        return cycle;
+    }
+};
