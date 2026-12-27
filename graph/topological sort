@@ -1,0 +1,45 @@
+// gfg
+
+class Solution {
+  public:
+    vector<int> topoSort(vector<vector<int>>& adj) {
+        int n = adj.size();
+        vector<int> indegree(n, 0);
+
+        // 1. Count indegree for every node
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < adj[i].size(); j++) {
+                int neigh = adj[i][j];
+                indegree[neigh]++;
+            }
+        }
+
+        // 2. Push all nodes with indegree 0 into queue
+        queue<int> q;
+        for (int i = 0; i < n; i++) {
+            if (indegree[i] == 0) {
+                q.push(i);
+            }
+        }
+
+        vector<int> ans;
+
+        // 3. Standard BFS
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+
+            for (int j = 0; j < adj[node].size(); j++) {
+                int neigh = adj[node][j];
+                indegree[neigh]--;
+
+                if (indegree[neigh] == 0) {
+                    q.push(neigh);
+                }
+            }
+        }
+
+        return ans;
+    }
+};
