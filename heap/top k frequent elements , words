@@ -1,5 +1,7 @@
-// leetcode 347
+// leetcode 347    &&    // leetcode 692
 
+ // elements
+ 
 // BRUTE FORCE
 
 class Solution {
@@ -56,6 +58,44 @@ public:
         v.push_back(pq.top().second);
         pq.pop();
        }
+       return v;
+    }
+};
+
+
+// words
+
+ class Solution {
+public:
+    vector<string> topKFrequent(vector<string>& words, int k) {
+          int n=words.size();
+        unordered_map<string,int> mp;
+         for(int i=0;i<n;i++){
+            mp[words[i]]++;
+        }
+       priority_queue<pair<int,string>,vector<pair<int,string>>,greater<pair<int,string>>> pq;
+       for(auto it:mp){
+        pair<int,string> curr={it.second,it.first};     // We store {frequency, element} in the Min Heap.
+        if(pq.size()<k){
+            pq.push(curr);
+        }
+        else if(curr.first < pq.top().first){
+            continue;
+        }
+    else if(curr.first == pq.top().first && curr.second > pq.top().second){
+        continue;
+    }
+        else{
+            pq.pop();
+            pq.push(curr);
+        }
+       }
+       vector<string> v;
+       while(!pq.empty()){
+        v.push_back(pq.top().second);
+        pq.pop();
+       }
+       reverse(v.begin(),v.end());    // Because the Min Heap gives the lowest-priority element first.
        return v;
     }
 };
