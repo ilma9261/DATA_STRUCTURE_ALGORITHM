@@ -29,3 +29,33 @@ public:
 
 // OPTIMAL
 
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        int n=nums.size();
+        unordered_map<int,int> mp;
+         for(int i=0;i<n;i++){
+            mp[nums[i]]++;
+        }
+       priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>> pq;
+       for(auto it:mp){
+        pair<int,int> curr={it.second,it.first};      // We store {frequency, element} in the Min Heap.
+        if(pq.size()<k){
+            pq.push(curr);
+        }
+        else if(curr.first < pq.top().first){
+            continue;
+        }
+        else{
+            pq.pop();
+            pq.push(curr);
+        }
+       }
+       vector<int> v;
+       while(!pq.empty()){
+        v.push_back(pq.top().second);
+        pq.pop();
+       }
+       return v;
+    }
+};
