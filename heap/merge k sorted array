@@ -1,0 +1,44 @@
+// gfg
+
+class Solution {
+public:
+    vector<int> mergeArrays(vector<vector<int>> &mat) {
+
+        int K = mat.size();
+
+        // Min heap stores {value, {row, col}}
+        priority_queue<
+            pair<int, pair<int,int>>,
+            vector<pair<int, pair<int,int>>>,
+            greater<pair<int, pair<int,int>>>
+        > pq;
+
+        // Insert first element of every array
+        for(int i = 0; i < K; i++) {
+            pq.push({mat[i][0], {i, 0}});
+        }
+
+        vector<int> v;
+
+        while(!pq.empty()) {
+
+            // Get smallest element
+            auto smallest = pq.top();   // auto automatically detects the data type of the variable.   // pair<int, pair<int,int>> top = pq.top();
+            pq.pop();
+
+            int val = smallest.first;
+            int row = smallest.second.first;
+            int col = smallest.second.second;
+
+            // Add smallest element to answer
+            v.push_back(val);
+
+            // Insert next element from the same array
+            if(col + 1 < mat[row].size()) {
+                pq.push({mat[row][col + 1], {row, col + 1}});
+            }
+        }
+
+        return v;
+    }
+};
