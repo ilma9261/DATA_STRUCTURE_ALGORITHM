@@ -1,0 +1,47 @@
+// leetcode 767
+
+class Solution {
+public:
+    string reorganizeString(string s) {
+        int n=s.length();
+        unordered_map<char,int> mp;
+
+        for(int i=0;i<n;i++){
+            mp[s[i]]++;
+        }
+
+        int maxi=0;
+        char letter;
+
+        for(auto it:mp){
+            if(it.second>maxi){
+                maxi=it.second;
+                letter=it.first;
+            }
+        }
+
+        if(maxi>(n+1)/2) return "";
+
+        string res(n,' ');     // ' ' not ''
+        int idx=0;
+
+        while(mp[letter]>0){
+            res[idx]=letter;
+            mp[letter]--;
+            idx+=2;
+        }
+
+        for(auto it:mp){
+            while(it.second>0){     // Because we are filling the string at even indices first, and after running out of even indices, we switch to odd indices.
+               if(idx>=n){
+                    idx=1;
+                }
+                res[idx]=it.first;
+                it.second--;
+                idx+=2;
+            }
+        }
+
+        return res;
+    }
+};
