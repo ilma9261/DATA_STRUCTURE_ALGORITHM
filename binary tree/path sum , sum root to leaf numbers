@@ -1,4 +1,4 @@
-// leetcode 112
+// leetcode 112   path sum
 
 bool res=false;
 void fun(TreeNode* root, int sum, int target){
@@ -22,5 +22,32 @@ public:
         int sum=0;
         fun(root,sum,targetSum);
         return res;
+    }
+};
+
+
+// leetcode 129     sum root to leaf numbers
+
+class Solution {
+public:
+int ans=0;
+void fun(TreeNode* root, int sum){
+    if(root==NULL){
+        return ;
+    }
+    sum=sum*10+root->val;
+       // Check leaf node
+        if(root->left == NULL && root->right == NULL) {
+            ans += sum;
+        }
+
+      fun(root->left, sum);
+      fun(root->right, sum);
+}
+    int sumNumbers(TreeNode* root) {
+        ans=0;
+        int sum=0;
+        fun(root,sum);
+        return ans;
     }
 };
