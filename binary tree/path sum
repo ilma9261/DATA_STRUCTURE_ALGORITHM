@@ -1,0 +1,26 @@
+// leetcode 112
+
+bool res=false;
+void fun(TreeNode* root, int sum, int target){
+    if(root==NULL){
+        return ;
+    }
+    sum+=root->val;
+    // Check leaf node
+    if(root->left==NULL && root->right==NULL){
+        if(sum==target){
+            res=true;
+        }
+    }
+      fun(root->left, sum, target);
+      fun(root->right, sum, target);
+}
+class Solution {
+public:
+    bool hasPathSum(TreeNode* root, int targetSum) {
+        res=false;       // necessary  // If I don't reset it, a true value from a previous test case could affect the current result."
+        int sum=0;
+        fun(root,sum,targetSum);
+        return res;
+    }
+};
