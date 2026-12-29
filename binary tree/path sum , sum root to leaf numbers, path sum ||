@@ -51,3 +51,36 @@ void fun(TreeNode* root, int sum){
         return ans;
     }
 };
+
+
+// leetcode 113    path sum ||
+
+class Solution {
+public:
+vector<vector<int>> ans;
+vector<int> path;
+void fun(TreeNode* root,int sum, int targetSum){
+    if(root==NULL){
+        return ;
+    }
+    sum+=root->val;
+    path.push_back(root->val);
+    if(root->left==NULL && root->right==NULL){
+        if(sum==targetSum){
+            ans.push_back(path);
+        }
+    }
+    fun(root->left,sum,targetSum);
+    fun(root->right,sum,targetSum);
+    path.pop_back();   // pop_back() only removes the last element added to the vector, leaving the rest of the path (its parent and ancestors) intact for the next branch.
+}
+    vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
+        ans.clear();
+        path.clear();      // It makes sure path is empty for a new test case, not while moving between branches inside the same tree.
+
+        int sum=0;
+        fun(root,sum,targetSum);
+
+        return ans;
+    }
+};
