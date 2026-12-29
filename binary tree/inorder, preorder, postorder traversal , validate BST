@@ -68,3 +68,42 @@ public:
         return v;
     }
 };
+
+
+// lc 98  validate BST
+
+// inorder
+
+class Solution {
+public:
+    bool ans = true;
+    TreeNode* prev = NULL;
+
+    void fun(TreeNode* root) {
+        if(root == NULL) {
+            return;
+        }
+
+        fun(root->left);
+
+        if(prev == NULL) {
+            prev = root;
+        }
+        else {
+            if(root->val <= prev->val) {
+                ans = false;        // Once ans becomes false, your code never assigns true to it again
+            }
+             prev = root;   // need to update prev everytime although it will pass test cases if we write else here it will not affect answer if we dont update prev cz ans is already false
+        }
+
+        fun(root->right);
+    }
+
+    bool isValidBST(TreeNode* root) {
+        ans = true;
+        prev = NULL;
+
+        fun(root);
+        return ans;
+    }
+};
