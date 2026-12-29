@@ -1,0 +1,30 @@
+// lc 105
+
+class Solution {
+public:
+        unordered_map<int,int> mp;   // to access it inside both functions
+TreeNode* fun(vector<int>& preorder,int rootIndex,int left,int right){
+       if(left > right) {
+            return NULL;    // Your function returns TreeNode*, so return NULL, not a blank return.
+        }
+        // We are constructing a new binary tree, so we need to create a node for every value in preorder.
+        TreeNode* root= new TreeNode(preorder[rootIndex]);
+        int mid = mp[preorder[rootIndex]];
+         if(mid > left) {
+            root->left = fun(preorder, rootIndex+1, left, mid-1);
+        }
+
+        if(mid < right) {
+            root->right = fun(preorder, rootIndex +mid - left+ 1, mid+1, right);   // mid - left = number of nodes in the left subtree.
+        }
+
+        return root;
+}
+    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
+         mp.clear();
+           for(int i=0; i<inorder.size(); i++) {
+            mp[inorder[i]] = i;
+        }
+        return fun(preorder,0,0,inorder.size()-1);
+    }
+};
